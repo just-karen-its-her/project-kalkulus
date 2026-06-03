@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KALKULUS</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-search" id="sidebar-search-box">
+            <input type="text" id="search-input" placeholder="Pencarian">
+        </div>
+
+        <div class="sidebar-header">
+            <div class="logo-circle">
+                <img src="assets/img/logo.png" alt="Logo">
+            </div>
+        </div>
+
+        <div class="sidebar-heading">
+            <h1>BUKU</h1>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="#" class="active">Kata Pengantar</a></li>
+
+                <li class="section-title"><a href="#"><strong>BAB</strong> I Fungsi</a></li>
+
+                <li>
+                    <ul class="sub-menu">
+                        <li><a href="#"><i class="fa-solid fa-book-open-reader"></i> Materi</a></li>
+
+                        <li>
+                            <a href="#" style="color: #fff; font-weight: 500;">Sub Bab 2</a>
+
+                            <ul class="nested-menu">
+                                <li><a href="#"><i class="fa-solid fa-users-rectangle"></i> Sub Kelompok</a></li>
+                                <li><a href="#"><i class="fa-solid fa-file-pen"></i> Materi + Contoh Soal</a></li>
+                                <li><a href="#"><i class="fa-solid fa-circle-play"></i> Video</a></li>
+                                <li><a href="#"><i class="fa-solid fa-list-check"></i> Soal Evaluasi</a></li>
+                                <li><a href="#"><i class="fa-solid fa-calculator"></i> Kalkulator</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="section-title"><a href="#"><strong>BAB</strong> II Limit & Kekontinuan</a></li>
+                <li class="section-title"><a href="#"><strong>BAB</strong> III Turunan</a></li>
+                <li class="section-title"><a href="#"><strong>BAB</strong> IV Aplikasi Turunan</a></li>
+                <li class="section-title"><a href="#"><strong>BAB</strong> V Integral</a></li>
+                <li class="section-title"><a href="#"><strong>BAB</strong> VI Aplikasi Integral</a></li>
+            </ul>
+        </nav>
+
+    </aside>
+
+    <main class="main-wrapper">
+
+        <header class="top-navbar">
+            <div class="nav-left">
+                <a href="#" id="toggle-btn" title="Toggle Sidebar"><i class="fa-solid fa-bars"></i></a>
+                <a href="#" id="search-btn" title="Search"><i class="fa-solid fa-magnifying-glass"></i></a>
+                <a href="#" title="Font Settings"><i class="fa-solid fa-font"></i></a>
+            </div>
+
+            <div class="nav-center">
+                KALKULUS
+            </div>
+
+            <div class="nav-right">
+                <a href="#" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" title="Youtube"><i class="fa-brands fa-youtube"></i></a>
+                <a href="#" title="C"><i class="fa-solid fa-c"></i></a>
+            </div>
+        </header>
+
+        <section class="content-body">
+            <div class="cover-page">
+                <h1 class="main-title">KALKULUS</h1>
+                <h2 class="sub-title">-</h2>
+
+                <img src="assets/img/POSTER DEMOKRASI MUHAMAD AZRIRI(1062575).jpg" alt="Cover Buku" class="cover-image">
+
+                <p class="authors">KAREN</p>
+                <p class="date">0000-00-00</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // 1. Membuka dan Menutup Sidebar via Ikon Garis Tiga
+        const toggleBtn = document.getElementById('toggle-btn');
+        const sidebar = document.getElementById('sidebar');
+
+        toggleBtn.addEventListener('click', function (event) {
+            event.preventDefault();
+            sidebar.classList.toggle('active');
+        });
+
+        // 2. Efek Auto-Hide untuk Navbar Atas (Muncul jika kursor di atas)
+        const topNavbar = document.querySelector('.top-navbar');
+
+        document.addEventListener('mousemove', function (event) {
+            if (event.clientY <= 75) {
+                topNavbar.classList.add('visible');
+            } else {
+                topNavbar.classList.remove('visible');
+            }
+        });
+
+        // 3. Efek Animasi Memunculkan Kotak Pencarian
+        const searchBtn = document.getElementById('search-btn');
+        const searchBox = document.getElementById('sidebar-search-box');
+        const searchInput = document.getElementById('search-input');
+
+        searchBtn.addEventListener('click', function (event) {
+            event.preventDefault();
+
+            // Jika sidebar sedang tertutup, otomatis buka sidebar-nya dulu
+            if (!sidebar.classList.contains('active')) {
+                sidebar.classList.add('active');
+            }
+
+            // Memunculkan atau menyembunyikan kotak pencarian
+            searchBox.classList.toggle('show');
+
+            // Fokus otomatis ke dalam kotak ketik
+            if (searchBox.classList.contains('show')) {
+                setTimeout(() => {
+                    searchInput.focus();
+                }, 400);
+            }
+        });
+    </script>
+
+</body>
+
+</html>

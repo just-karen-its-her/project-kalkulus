@@ -1,0 +1,374 @@
+/* =========================================================
+   1. PENGATURAN VARIABEL WARNA & UKURAN UTAMA (:root)
+   Ubah nilai di sini jika ingin mengganti tema warna web
+   ========================================================= */
+:root {
+    /* Font */
+    --primary-font: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+    /* Ukuran Layout */
+    --sidebar-width: 300px;
+    --navbar-height: 70px;
+
+    /* Warna Sidebar */
+    --sidebar-bg: #2b4e6d;
+    --sidebar-border: #1a3348;
+    --sidebar-text: #f0f4f8;
+    --sidebar-hover-bg: rgba(255, 255, 255, 0.1);
+    --sidebar-active-bg: #738ba4;
+    --sidebar-subtitle-text: #8fa5ba;
+
+    /* Warna Kotak Pencarian & Scrollbar */
+    --search-border: #5a7b9a;
+    --search-placeholder: #8aabc5;
+    --scrollbar-thumb: #7b94a8;
+
+    /* Warna Navbar Atas */
+    --navbar-bg: #ffffff;
+    --navbar-border: #eaeaea;
+    --navbar-icon: #cccccc;
+    --navbar-icon-hover: #333333;
+    --navbar-text: #666666;
+
+    /* Warna Teks dan Background Konten Buku */
+    --content-bg: #ffffff;
+    --text-primary: #333333;
+    --text-secondary: #555555;
+    --text-date: #666666;
+}
+
+/* =========================================================
+   2. RESET DASAR (Menghilangkan margin bawaan browser)
+   ========================================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+    /* Mencegah layar utama bisa di-scroll ke bawah */
+    font-family: var(--primary-font);
+    background-color: var(--content-bg);
+}
+
+
+/* =========================================================
+   3. PENGATURAN KOTAK SIDEBAR UTAMA (KIRI)
+   ========================================================= */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    width: var(--sidebar-width);
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--sidebar-border);
+    color: white;
+
+    /* Efek Bersembunyi (Toggle Sidebar) */
+    margin-left: calc(-1 * var(--sidebar-width));
+    transition: margin-left 0.5s ease;
+    position: relative;
+    z-index: 20;
+    /* Agar tidak tertimpa navbar */
+}
+
+.sidebar.active {
+    margin-left: 0;
+    /* Memunculkan sidebar saat class active ditambahkan */
+}
+
+
+/* =========================================================
+   4. PENGATURAN KOTAK PENCARIAN (SEARCH BOX)
+   ========================================================= */
+.sidebar-search {
+    padding: 0 15px;
+    max-height: 0;
+    /* Tinggi 0 agar tersembunyi */
+    opacity: 0;
+    /* Tembus pandang */
+    overflow: hidden;
+    border-bottom: none;
+    transition: max-height 0.4s ease, padding 0.4s ease, opacity 0.4s ease;
+}
+
+/* Kondisi saat ikon kaca pembesar diklik */
+.sidebar-search.show {
+    max-height: 80px;
+    padding: 15px;
+    opacity: 1;
+    border-bottom: 1px solid var(--sidebar-border);
+    /* Garis bawah muncul kembali */
+}
+
+.sidebar-search input {
+    width: 100%;
+    padding: 10px;
+    background-color: transparent;
+    border: 1px solid var(--search-border);
+    border-radius: 3px;
+    outline: none;
+    color: white;
+    font-size: 13px;
+}
+
+.sidebar-search input::placeholder {
+    color: var(--search-placeholder);
+}
+
+
+/* =========================================================
+   5. PENGATURAN LOGO & JUDUL SIDEBAR
+   ========================================================= */
+.sidebar-header {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.logo-circle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    width: 130px;
+    height: 130px;
+    background-color: white;
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.logo-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.sidebar-heading {
+    text-align: center;
+    color: var(--sidebar-text);
+    margin-bottom: 10px;
+}
+
+.sidebar-heading h1 {
+    font-size: 24px;
+    letter-spacing: 2px;
+}
+
+
+/* =========================================================
+   6. PENGATURAN NAVIGASI MENU (BAB & SUB-BAB)
+   ========================================================= */
+.sidebar-nav {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 15px 30px 15px;
+}
+
+/* Pengaturan Dasar List Menu */
+.sidebar-nav ul {
+    list-style: none;
+}
+
+.sidebar-nav li {
+    margin-bottom: 5px;
+}
+
+.sidebar-nav li.section-title {
+    margin-top: 10px;
+}
+
+/* Desain Teks & Tombol Menu Biasa */
+.sidebar-nav a {
+    display: block;
+    padding: 8px 12px;
+    background-color: transparent;
+    border-radius: 4px;
+    color: var(--sidebar-text);
+    text-decoration: none;
+    font-size: 14px;
+    transition: background-color 0.2s ease;
+}
+
+.sidebar-nav a:hover {
+    background-color: var(--sidebar-hover-bg);
+}
+
+.sidebar-nav a.active {
+    background-color: var(--sidebar-active-bg);
+    font-weight: bold;
+}
+
+/* --- Sub Menu (Level 2) --- */
+.sidebar-nav .sub-menu {
+    padding-left: 10px;
+    margin-top: 5px;
+}
+
+.sidebar-nav .sub-menu a {
+    font-size: 13px;
+    /* Ukuran font sedikit dikecilkan */
+    padding: 6px 12px;
+    color: #b0c4d6;
+    /* Warna sedikit diredam */
+}
+
+/* --- Nested Menu (Level 3 - Isi Konten Belajar) --- */
+.sidebar-nav .nested-menu {
+    padding-left: 15px;
+    margin-left: 15px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    border-left: 1px dashed var(--search-border);
+    /* Garis putus-putus pembatas (Tree Line) */
+}
+
+.sidebar-nav .nested-menu a {
+    font-size: 12.5px;
+    padding: 5px 12px;
+}
+
+/* Mengatur Posisi Ikon Font Awesome di dalam Menu */
+.sidebar-nav .sub-menu i,
+.sidebar-nav .nested-menu i {
+    width: 20px;
+    text-align: center;
+    margin-right: 8px;
+}
+
+/* Desain Scrollbar Khusus untuk Navigasi Sidebar */
+.sidebar-nav::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar-nav::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border-radius: 10px;
+}
+
+
+/* =========================================================
+   7. PENGATURAN NAVBAR ATAS (AUTO-HIDE)
+   ========================================================= */
+.main-wrapper {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+}
+
+.top-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: var(--navbar-height);
+    padding: 0 20px;
+    background-color: var(--navbar-bg);
+    border-bottom: 1px solid var(--navbar-border);
+
+    /* Efek Auto-hide */
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 10;
+    transform: translateY(-100%);
+    /* Disembunyikan ke atas secara default */
+    transition: transform 0.5s ease;
+}
+
+/* Memunculkan Navbar */
+.top-navbar.visible {
+    transform: translateY(0);
+}
+
+/* Desain Ikon di Navbar Atas */
+.top-navbar a {
+    margin: 0 7px;
+    color: var(--navbar-icon);
+    text-decoration: none;
+    font-size: 17px;
+    transition: color 0.2s ease;
+}
+
+.top-navbar a:hover {
+    color: var(--navbar-icon-hover);
+}
+
+/* Teks Judul di Tengah Navbar */
+.nav-center {
+    flex-grow: 1;
+    text-align: center;
+    color: var(--navbar-text);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+
+/* =========================================================
+   8. AREA BACA BUKU & SAMPUL DEPAN (COVER)
+   ========================================================= */
+.content-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    overflow-y: auto;
+    /* Mengizinkan scroll khusus pada area bacaan */
+    padding: 50px;
+    background-color: var(--content-bg);
+}
+
+/* Bungkus Halaman Cover */
+.cover-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    max-width: 800px;
+    color: var(--text-primary);
+}
+
+.main-title {
+    margin-bottom: 10px;
+    font-size: 36px;
+    font-weight: 700;
+}
+
+.sub-title {
+    margin-bottom: 30px;
+    color: var(--text-secondary);
+    font-size: 24px;
+    font-style: italic;
+}
+
+/* Gambar Cover */
+.cover-image {
+    width: 320px;
+    height: auto;
+    margin-bottom: 35px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    /* Memberi efek bayangan 3D pada buku */
+    border-radius: 4px;
+}
+
+.authors {
+    margin-bottom: 15px;
+    font-size: 16px;
+    line-height: 1.8;
+    font-weight: 500;
+}
+
+.date {
+    color: var(--text-date);
+    font-size: 14px;
+}

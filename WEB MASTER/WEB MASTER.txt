@@ -1,0 +1,51 @@
+
+MATERI
+VIDEO
+SOAL
+EVALUASI
+KALKULATOR
+Web buku
+Cover depan
+Side bar
+Kata pengantar
+Platform
+web kalkulus kelompok yang ada
+-materi
+-video pembahasan
+-contoh soal
+-soal evaluasi
+-kalkulator
+template webnya dari azrir
+
+
+NAV
+JUDUL BESAR
+BUTTON BURGER
+SEARCHING
+LOGO TRPL
+
+
+STRUKTUR
+JUDUL BUKU
+COVER DEPAN
+PEMBUAT NAMA KELAS
+NAMA DOSEN PENGAMPU
+
+SIDEBAR
+LOGO SIDEBAR
+KATA PENGANTAR
+sub start
+TUJUAN 
+PENGENALAN
+sub end
+BAB 1
+ Sub 1
+  kelompok
+  materi
+   contoh soal
+   kurva-geogebra(opsional)
+  video
+  evaluasi soal
+  kalkulator
+  
+  
